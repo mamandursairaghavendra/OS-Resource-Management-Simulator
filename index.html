@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OS Resource Management Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <section id="home" class="screen active">
+
+        <div class="home-container">
+
+            <h1>OS Resource Management Simulator</h1>
+
+            <p>
+                Operating System Algorithm Simulation
+                and Performance Analysis
+            </p>
+
+            <div class="module-grid">
+
+                <button class="module-button"
+                        onclick="openModule('cpu')">
+
+                    <span>⚙️</span>
+
+                    <strong>CPU Scheduling</strong>
+
+                    <small>
+                        Compare CPU scheduling algorithms
+                    </small>
+
+                </button>
+
+
+                <button class="module-button"
+                        onclick="openModule('memory')">
+
+                    <span>💾</span>
+
+                    <strong>Memory Management</strong>
+
+                    <small>
+                        Compare memory allocation algorithms
+                    </small>
+
+                </button>
+
+
+                <button class="module-button"
+                        onclick="openModule('page')">
+
+                    <span>📄</span>
+
+                    <strong>Page Replacement</strong>
+
+                    <small>
+                        Compare page replacement algorithms
+                    </small>
+
+                </button>
+
+
+                <button class="module-button"
+                        onclick="openModule('disk')">
+
+                    <span>💿</span>
+
+                    <strong>Disk Scheduling</strong>
+
+                    <small>
+                        Compare disk scheduling algorithms
+                    </small>
+
+                </button>
+
+
+                <button class="module-button"
+                        onclick="openModule('performance')">
+
+                    <span>📊</span>
+
+                    <strong>Performance Comparison</strong>
+
+                    <small>
+                        View algorithm performance
+                    </small>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="cpu" class="screen">
+
+        <div class="page-container">
+
+            <button class="back-button"
+                    onclick="goHome()">
+                ← Home
+            </button>
+
+            <div class="card">
+
+                <h2>CPU Scheduling</h2>
+
+                <p class="description">
+                    Enter process values and compare
+                    CPU scheduling algorithms.
+                </p>
+
+                <div class="controls">
+
+                    <button class="add-button"
+                            onclick="addCPUProcess()">
+                        + Add Process
+                    </button>
+
+                    <button class="remove-button"
+                            onclick="removeCPUProcess()">
+                        − Remove Process
+                    </button>
+
+                </div>
+
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Process</th>
+                            <th>Burst Time</th>
+                            <th>Priority</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="cpuTable">
+
+                        <tr>
+
+                            <td>P1</td>
+
+                            <td>
+                                <input
+                                    type="number"
+                                    class="burst"
+                                    min="1"
+                                    placeholder="Enter burst time">
+                            </td>
+
+                            <td>
+                                <input
+                                    type="number"
+                                    class="priority"
+                                    min="1"
+                                    placeholder="Enter priority">
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+
+                <div class="input-group">
+
+                    <label>
+                        Round Robin Time Quantum
+                    </label>
+
+                    <input
+                        type="number"
+                        id="timeQuantum"
+                        min="1"
+                        placeholder="Enter time quantum">
+
+                </div>
+
+
+                <button class="primary-button"
+                        onclick="compareCPUAlgorithms()">
+
+                    Compare All Algorithms
+
+                </button>
+
+                <button class="secondary-button"
+                        onclick="clearCPU()">
+
+                    Clear
+
+                </button>
+
+                <div id="cpuResult"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MEMORY -->
+
+    <section id="memory" class="screen">
+
+        <div class="page-container">
+
+            <button class="back-button"
+                    onclick="goHome()">
+                ← Home
+            </button>
+
+            <div class="card">
+
+                <h2>Memory Management</h2>
+
+                <p class="description">
+                    Compare First Fit, Best Fit and Worst Fit.
+                </p>
+
+                <h3>Memory Blocks</h3>
+
+                <div class="controls">
+
+                    <button class="add-button"
+                            onclick="addBlock()">
+                        + Add Block
+                    </button>
+
+                    <button class="remove-button"
+                            onclick="removeBlock()">
+                        − Remove Block
+                    </button>
+
+                </div>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Block</th>
+                            <th>Block Size</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="blockTable">
+
+                        <tr>
+
+                            <td>B1</td>
+
+                            <td>
+                                <input
+                                    type="number"
+                                    class="block-size"
+                                    min="1"
+                                    placeholder="Enter block size">
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+
+                <h3>Processes</h3>
+
+                <div class="controls">
+
+                    <button class="add-button"
+                            onclick="addMemoryProcess()">
+                        + Add Process
+                    </button>
+
+                    <button class="remove-button"
+                            onclick="removeMemoryProcess()">
+                        − Remove Process
+                    </button>
+
+                </div>
+
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Process</th>
+                            <th>Required Memory</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="memoryProcessTable">
+
+                        <tr>
+
+                            <td>M1</td>
+
+                            <td>
+                                <input
+                                    type="number"
+                                    class="required-memory"
+                                    min="1"
+                                    placeholder="Enter required memory">
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+
+                <button class="primary-button"
+                        onclick="compareMemoryAlgorithms()">
+
+                    Compare All Algorithms
+
+                </button>
+
+                <button class="secondary-button"
+                        onclick="clearMemory()">
+
+                    Clear
+
+                </button>
+
+                <div id="memoryResult"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE REPLACEMENT -->
+
+    <section id="page" class="screen">
+
+        <div class="page-container">
+
+            <button class="back-button"
+                    onclick="goHome()">
+                ← Home
+            </button>
+
+            <div class="card">
+
+                <h2>Page Replacement</h2>
+
+                <p class="description">
+                    Compare FIFO, LRU and Optimal algorithms.
+                </p>
+
+
+                <div class="input-group">
+
+                    <label>
+                        Reference String
+                    </label>
+
+                    <input
+                        type="text"
+                        id="referenceString"
+                        class="large-input"
+                        placeholder="Enter reference string">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>
+                        Number of Frames
+                    </label>
+
+                    <input
+                        type="number"
+                        id="frameCount"
+                        min="1"
+                        placeholder="Enter number of frames">
+
+                </div>
+
+
+                <button class="primary-button"
+                        onclick="comparePageAlgorithms()">
+
+                    Compare All Algorithms
+
+                </button>
+
+                <button class="secondary-button"
+                        onclick="clearPage()">
+
+                    Clear
+
+                </button>
+
+                <div id="pageResult"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <section id="disk" class="screen">
+
+        <div class="page-container">
+
+            <button class="back-button"
+                    onclick="goHome()">
+                ← Home
+            </button>
+
+            <div class="card">
+
+                <h2>Disk Scheduling</h2>
+
+                <p class="description">
+                    Compare FCFS, SSTF, SCAN and C-SCAN.
+                </p>
+
+
+                <div class="input-group">
+
+                    <label>
+                        Disk Requests
+                    </label>
+
+                    <input
+                        type="text"
+                        id="diskRequests"
+                        class="large-input"
+                        placeholder="Enter disk requests">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>
+                        Initial Head Position
+                    </label>
+
+                    <input
+                        type="number"
+                        id="headPosition"
+                        min="0"
+                        placeholder="Enter initial head position">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>
+                        Disk Size
+                    </label>
+
+                    <input
+                        type="number"
+                        id="diskSize"
+                        min="1"
+                        placeholder="Enter disk size">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>
+                        Direction
+                    </label>
+
+                    <select id="diskDirection">
+
+                        <option value="" selected disabled>
+                            Select direction
+                        </option>
+
+                        <option value="right">
+                            Right
+                        </option>
+
+                        <option value="left">
+                            Left
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button class="primary-button"
+                        onclick="compareDiskAlgorithms()">
+
+                    Compare All Algorithms
+
+                </button>
+
+                <button class="secondary-button"
+                        onclick="clearDisk()">
+
+                    Clear
+
+                </button>
+
+                <div id="diskResult"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PERFORMANCE -->
+
+    <section id="performance" class="screen">
+
+        <div class="page-container">
+
+            <button class="back-button"
+                    onclick="goHome()">
+                ← Home
+            </button>
+
+            <div class="card">
+
+                <h2>Performance Comparison</h2>
+
+                <p class="description">
+                    Compare the results of the algorithms.
+                </p>
+
+                <div class="chart-container">
+
+                    <canvas id="performanceChart"></canvas>
+
+                </div>
+
+                <div id="performanceSummary">
+
+                    <p class="empty-message">
+                        Run a comparison to see results.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        OS Resource Management Simulator
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
